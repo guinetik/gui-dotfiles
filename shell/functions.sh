@@ -52,7 +52,12 @@ _dotfiles_resolve_root() {
 # variables (so _DOTFILES_FUNCTIONS_SRC is gone) and skips single-underscore
 # functions (so _dotfiles_resolve_root is gone). A double-underscore function
 # with the path inlined survives the snapshot intact.
-eval "__dotfiles_root() { printf '%s\n' '$(_dotfiles_resolve_root)'; }"
+# $DOTFILES is still checked at call time, so an explicit override set after
+# sourcing (the tests' fixture catalogs, a second checkout) keeps working.
+eval "__dotfiles_root() {
+  if [ -n \"\$DOTFILES\" ] && [ -d \"\$DOTFILES\" ]; then printf '%s\n' \"\$DOTFILES\"; return 0; fi
+  printf '%s\n' '$(_dotfiles_resolve_root)'
+}"
 
 # myenv - Display installed tools and environment setup
 # Catalog lives in linux/packages.psv or mac/packages.psv; detection happens at runtime.
