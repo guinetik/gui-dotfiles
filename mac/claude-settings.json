@@ -37,11 +37,6 @@
     ]
   },
   "model": "opus",
-  "theme": "dark",
-  "statusLine": {
-    "type": "command",
-    "command": "bash ~/Developer/gui-dotfiles/mac/claude-statusline.sh"
-  },
   "hooks": {
     "Notification": [
       {
@@ -64,6 +59,10 @@
       }
     ]
   },
+  "statusLine": {
+    "type": "command",
+    "command": "bash ~/Developer/gui-dotfiles/mac/claude-statusline.sh"
+  },
   "enabledPlugins": {
     "frontend-design@claude-plugins-official": true,
     "superpowers@claude-plugins-official": true,
@@ -74,6 +73,7 @@
   "effortLevel": "medium",
   "tui": "fullscreen",
   "skipDangerousModePermissionPrompt": true,
+  "theme": "dark",
   "verbose": true,
   "agentPushNotifEnabled": true
 }
