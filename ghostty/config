@@ -1,8 +1,9 @@
 # Ghostty, linked to ~/.config/ghostty/config.
 # Reference: `ghostty +show-config --default --docs`
+# Reload without restarting: cmd+shift+,   Every action: cmd+shift+p
 
 font-family = "FiraCode Nerd Font"
-font-size = 14
+font-size = 16
 
 # Pure black so the phosphor palette in starship.toml reads the way it does
 # on the other machines.
@@ -14,7 +15,9 @@ selection-background = #003b0f
 window-padding-x = 8
 window-padding-y = 6
 window-save-state = always
-macos-titlebar-style = tabs
+# "tabs" crams every tab into one tiny pill at the top right on macOS 27.
+# "transparent" puts a full-width native tab bar under the titlebar instead.
+macos-titlebar-style = transparent
 
 # Option as Alt so fzf's Alt+C and readline word motions work.
 macos-option-as-alt = true
@@ -22,3 +25,35 @@ macos-option-as-alt = true
 shell-integration = zsh
 copy-on-select = clipboard
 confirm-close-surface = false
+
+# ─── look ────────────────────────────────────────────────────────────────────
+# Native macOS glass (26+) behind a mostly-black background. The glass only
+# shows through the transparent part, so opacity sets how much of it you see:
+# raise toward 1 for more contrast, lower for more glass. On other platforms
+# this falls back to background-blur = true.
+background-opacity = 0.85
+background-blur = macos-glass-regular
+
+# Phosphor CRT pass: glow, faint scanlines, vignette. Static, so no animation
+# loop. Comment this out if the window ever renders black.
+custom-shader = ~/.config/ghostty/shaders/crt-phosphor.glsl
+custom-shader-animation = false
+
+# ─── quick terminal ──────────────────────────────────────────────────────────
+# ctrl+` from any app drops a terminal from the top of the screen you're on.
+# Needs Ghostty in System Settings > Privacy & Security > Accessibility.
+keybind = global:ctrl+backquote=toggle_quick_terminal
+quick-terminal-position = top
+quick-terminal-screen = mouse
+
+# ─── command-finished notifications ──────────────────────────────────────────
+# Commands that run 30s+ notify when they finish in a window you're not
+# looking at: model pulls, brew bundle, builds. Bell off; Claude has potions.
+notify-on-command-finish = unfocused
+notify-on-command-finish-after = 30s
+notify-on-command-finish-action = no-bell,notify
+
+# ─── ssh ─────────────────────────────────────────────────────────────────────
+# Remote hosts don't know TERM=xterm-ghostty, which breaks clear/vim/less.
+# Install Ghostty's terminfo on first connect, fall back to xterm-256color.
+shell-integration-features = ssh-terminfo,ssh-env

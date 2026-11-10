@@ -12,6 +12,7 @@ starship/starship-minimal.toml|$HOME/.config/starship-minimal.toml
 git/.gitconfig|$HOME/.gitconfig
 micro/settings.json|$HOME/.config/micro/settings.json
 ghostty/config|$HOME/.config/ghostty/config
+ghostty/shaders|$HOME/.config/ghostty/shaders
 mise/config.toml|$HOME/.config/mise/config.toml
 
 # Claude Code config, shared with the Linux and Windows maps.
