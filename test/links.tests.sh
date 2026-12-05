@@ -44,6 +44,8 @@ git/.gitconfig:\$HOME/.gitconfig"
 new_links="ai/claude/CLAUDE.md:\$HOME/.claude/CLAUDE.md
 ai/claude/skills:\$HOME/.claude/skills
 ai/claude/commands:\$HOME/.claude/commands
+ai/.agents/skills:\$HOME/.agents/skills
+ai/.agents/.skill-lock.json:\$HOME/.agents/.skill-lock.json
 linux/claude-settings.json:\$HOME/.claude/settings.json"
 
 test_case "link map holds exactly the expected pairs"

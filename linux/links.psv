@@ -19,6 +19,11 @@ ai/claude/CLAUDE.md|$HOME/.claude/CLAUDE.md
 ai/claude/skills|$HOME/.claude/skills
 ai/claude/commands|$HOME/.claude/commands
 #
+# Canonical home for skills installed by the `skills` CLI — see mac/links.psv
+# for why it has to be ai/.agents/skills and nowhere else.
+ai/.agents/skills|$HOME/.agents/skills
+ai/.agents/.skill-lock.json|$HOME/.agents/.skill-lock.json
+#
 # settings.json is per-platform — see the longer note in windows/links.psv.
 # This copy deliberately omits statusLine and the notify hooks: both invoke
 # pwsh scripts by absolute Windows path, and the notify sounds have nowhere

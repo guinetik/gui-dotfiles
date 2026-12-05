@@ -20,6 +20,16 @@ ai/claude/CLAUDE.md|$HOME/.claude/CLAUDE.md
 ai/claude/skills|$HOME/.claude/skills
 ai/claude/commands|$HOME/.claude/commands
 #
+# The `skills` CLI (npx skills add ...) installs into ~/.agents/skills and
+# points each agent at it; for Claude Code that is a RELATIVE symlink
+# ~/.claude/skills/<name> -> ../../.agents/skills/<name>. ~/.claude/skills is
+# itself a link into this repo, so that path resolves against the repo and the
+# canonical copy has to live at ai/.agents/skills: two levels up from
+# ai/claude/skills, same as from ~/.claude/skills. One copy, no dupes. The lock
+# file rides along so `npx skills update` works on any machine.
+ai/.agents/skills|$HOME/.agents/skills
+ai/.agents/.skill-lock.json|$HOME/.agents/.skill-lock.json
+#
 # Per-platform settings, same reasoning as windows/links.psv. The mac copy
 # carries statusLine and the notify hooks as bash scripts under mac/.
 mac/claude-settings.json|$HOME/.claude/settings.json
