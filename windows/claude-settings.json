@@ -39,7 +39,8 @@
   "model": "opus",
   "statusLine": {
     "type": "command",
-    "command": "pwsh -NoProfile -File D:/Developer/gui-dotfiles/powershell/claude-statusline.ps1"
+    "command": "pwsh -NoProfile -File D:/Developer/gui-dotfiles/powershell/claude-statusline.ps1",
+    "refreshInterval": 30
   },
   "hooks": {
     "Notification": [
